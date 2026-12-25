@@ -1,0 +1,66 @@
+name: Update
+
+# Writes the latest release of Eagle Eye into the cask. The cask of the nightly
+# build has no version, so it needs no update.
+on:
+  schedule:
+    # 21:37 UTC is 06:37 in Japan.
+    - cron: "37 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  eagle-eye:
+    name: Update eagle-eye
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Pushes the new version of the cask.
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: seijikohara/eagle-eye
+      ARCHIVE: EagleEye-arm64.zip
+      CASK: Casks/eagle-eye.rb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Write the version and the checksum
+        run: |
+          tag="$(gh api "repos/$SOURCE/releases/latest" --jq .tag_name)"
+          if [[ ! "$tag" =~ ^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+$ ]]; then
+            echo "::error::The tag $tag has an unknown format."
+            exit 1
+          fi
+          version="${tag#v}"
+          echo "VERSION=$version" >>"$GITHUB_ENV"
+          if grep -qF "version \"$version\"" "$CASK"; then
+            echo "The cask already contains $version." >>"$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          gh release download "$tag" --repo "$SOURCE" --pattern "$ARCHIVE" --dir "$RUNNER_TEMP"
+          gh attestation verify "$RUNNER_TEMP/$ARCHIVE" --repo "$SOURCE"
+          checksum="$(sha256sum "$RUNNER_TEMP/$ARCHIVE" | cut -d ' ' -f 1)"
+          sed -i -E \
+            -e "s/^  version \".*\"$/  version \"$version\"/" \
+            -e "s/^  sha256 \".*\"$/  sha256 \"$checksum\"/" "$CASK"
+      - name: Push the change
+        run: |
+          if git diff --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "feat: update eagle-eye to $VERSION" "$CASK"
+          git push

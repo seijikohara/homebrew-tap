@@ -7,6 +7,7 @@ cask "eagle-eye@nightly" do
   desc "System monitor that shows all resources and processes on one screen"
   homepage "https://github.com/seijikohara/eagle-eye"
 
+  conflicts_with cask: "eagle-eye"
   depends_on arch: :arm64
   depends_on macos: :ventura
 
