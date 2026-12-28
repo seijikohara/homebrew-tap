@@ -19,11 +19,15 @@ cask "kasane" do
 
   input_method "Kasane.app"
 
-  uninstall quit: "io.github.seijikohara.inputmethod.Kasane"
+  uninstall quit: [
+    "io.github.seijikohara.inputmethod.Kasane",
+    "io.github.seijikohara.Kasane.Settings",
+  ]
 
   zap trash: [
     "~/Library/Application Support/Kasane",
     "~/Library/Preferences/io.github.seijikohara.inputmethod.Kasane.plist",
+    "~/Library/Preferences/io.github.seijikohara.Kasane.Settings.plist",
   ]
 
   caveats <<~EOS
@@ -35,7 +39,7 @@ cask "kasane" do
       2. Open System Settings > Privacy & Security.
       3. Under "Security", select "Open Anyway" within one hour.
 
-    If the input menu does not contain Kasane, log out and log in again. Then
-    add Kasane in System Settings > Keyboard > Input Sources > Edit.
+    After the first start, Kasane opens a window with the steps to add it to
+    the input menu. If System Settings asks to enable Kasane, select "Allow".
   EOS
 end
