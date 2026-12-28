@@ -1,6 +1,6 @@
 cask "kasane" do
-  version "2026.12.28-1"
-  sha256 "7213012eb4ad01a8014fab2939df290e0e2224a1d6adb3b381dbd6b82b82a661"
+  version "2026.12.29-1"
+  sha256 "6a3080f553df1cd2007074e00f3629abb56da6a1b10ecab095e772db793e6009"
 
   url "https://github.com/seijikohara/kasane/releases/download/v#{version}/Kasane-arm64.zip"
   name "Kasane"
