@@ -34,7 +34,7 @@ cask "kasane" do
     Apple has not notarized #{token}, so macOS blocks the first start after
     each installation and each update. If you trust the app, approve it:
 
-      1. Run this command, and close the warning:
+      1. Run this command. In the warning, select "Done", not "Move to Trash":
            open ~/Library/Input\\ Methods/Kasane.app
       2. Open System Settings > Privacy & Security.
       3. Under "Security", select "Open Anyway" within one hour.
