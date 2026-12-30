@@ -50,6 +50,10 @@ jobs:
             source: seijikohara/tlack
             archive: Tlack-macos-universal.dmg
             tag: ^v[0-9]+\.[0-9]+\.[0-9]+$
+          - cask: vicinity
+            source: seijikohara/vicinity
+            archive: Vicinity-arm64.zip
+            tag: ^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+$
           - cask: yoake
             source: seijikohara/yoake
             archive: Yoake-arm64.zip
