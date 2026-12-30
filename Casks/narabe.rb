@@ -27,7 +27,7 @@ cask "narabe" do
     Apple has not notarized #{token}, so macOS blocks the first start after
     each installation and each update. If you trust the app, approve it:
 
-      1. Open Narabe, and close the warning.
+      1. Open Narabe. In the warning, select "Done", not "Move to Trash".
       2. Open System Settings > Privacy & Security.
       3. Under "Security", select "Open Anyway" within one hour.
   EOS
