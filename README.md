@@ -17,6 +17,7 @@ Each app has two casks: one for the latest release, and one for the nightly buil
 | [Narabe](https://github.com/seijikohara/narabe) | Display manager | `narabe` | `narabe@nightly` | macOS 14 or later, Apple silicon |
 | [Shots](https://github.com/seijikohara/shots) | Screenshot and annotation app | `shots` | `shots@nightly` | macOS 14 or later, Apple silicon |
 | [Tlack](https://github.com/seijikohara/tlack) | Desktop client for Slack | `tlack` | `tlack@nightly` | macOS 13 or later, Apple silicon or Intel |
+| [Vicinity](https://github.com/seijikohara/vicinity) | Network and Wi-Fi scanner | `vicinity` | `vicinity@nightly` | macOS 14 or later, Apple silicon |
 | [Yoake](https://github.com/seijikohara/yoake) | Sleep control | `yoake` | `yoake@nightly` | macOS 14 or later, Apple silicon |
 
 The nightly build contains the latest development changes, which are not yet in a release.
