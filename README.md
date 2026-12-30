@@ -22,6 +22,7 @@ Each app has two casks: one for the latest release, and one for the nightly buil
 | [Tlack](https://github.com/seijikohara/tlack) | Desktop client for Slack | `tlack` | `tlack@nightly` | macOS 13 or later, Apple silicon or Intel |
 | [Valise](https://github.com/seijikohara/valise) | Archive tool | `valise` | `valise@nightly` | macOS 14 or later, Apple silicon |
 | [Vicinity](https://github.com/seijikohara/vicinity) | Network and Wi-Fi scanner | `vicinity` | `vicinity@nightly` | macOS 14 or later, Apple silicon |
+| [Wheelhouse](https://github.com/seijikohara/wheelhouse) | Kubernetes manager | `wheelhouse` | `wheelhouse@nightly` | macOS 14 or later, Apple silicon |
 | [Yoake](https://github.com/seijikohara/yoake) | Sleep control | `yoake` | `yoake@nightly` | macOS 14 or later, Apple silicon |
 
 The nightly build contains the latest development changes, which are not yet in a release.
