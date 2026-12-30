@@ -1,0 +1,32 @@
+cask "narabe@nightly" do
+  version :latest
+  sha256 :no_check
+
+  url "https://github.com/seijikohara/narabe/releases/download/nightly/Narabe-nightly-arm64.zip"
+  name "Narabe"
+  desc "Display manager that matches the text sizes of all displays"
+  homepage "https://github.com/seijikohara/narabe"
+
+  conflicts_with cask: "narabe"
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
+
+  app "Narabe.app"
+
+  uninstall quit: "io.github.seijikohara.narabe"
+
+  zap trash: "~/Library/Preferences/io.github.seijikohara.narabe.plist"
+
+  caveats <<~EOS
+    Apple has not notarized #{token}, so macOS blocks the first start after
+    each installation and each update. If you trust the app, approve it:
+
+      1. Open Narabe, and close the warning.
+      2. Open System Settings > Privacy & Security.
+      3. Under "Security", select "Open Anyway" within one hour.
+
+    This build has no version number, so "brew upgrade" skips it. To update:
+
+      brew upgrade --cask #{token}
+  EOS
+end
