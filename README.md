@@ -13,6 +13,7 @@ The [Homebrew](https://brew.sh) tap installs the macOS apps of [seijikohara](htt
 | --- | --- | --- | --- | --- |
 | [Eagle Eye](https://github.com/seijikohara/eagle-eye) | System monitor | `eagle-eye` | `eagle-eye@nightly` | macOS 13 or later, Apple silicon |
 | [Kasane](https://github.com/seijikohara/kasane) | Japanese input method | `kasane` | `kasane@nightly` | macOS 14 or later, Apple silicon |
+| [Kogu](https://github.com/seijikohara/kogu) | Toolbox for developers | `kogu` | `kogu@nightly` | macOS 14 or later, Apple silicon |
 | [Narabe](https://github.com/seijikohara/narabe) | Display manager | `narabe` | `narabe@nightly` | macOS 14 or later, Apple silicon |
 | [Nenrin](https://github.com/seijikohara/nenrin) | Git client | `nenrin` | `nenrin@nightly` | macOS 14 or later, Apple silicon |
 | [Pumice](https://github.com/seijikohara/pumice) | Maintenance tool | `pumice` | `pumice@nightly` | macOS 26 or later, Apple silicon |

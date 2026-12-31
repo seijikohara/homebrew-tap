@@ -36,6 +36,9 @@ jobs:
           - cask: kasane
             source: seijikohara/kasane
             archive: Kasane-arm64.zip
+          - cask: kogu
+            source: seijikohara/kogu
+            archive: Kogu-arm64.zip
           - cask: narabe
             source: seijikohara/narabe
             archive: Narabe-arm64.zip
