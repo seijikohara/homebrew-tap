@@ -42,9 +42,6 @@ jobs:
           - cask: pumice
             source: seijikohara/pumice
             archive: Pumice-arm64.zip
-          - cask: relata
-            source: seijikohara/relata
-            archive: Relata-arm64.zip
           - cask: shots
             source: seijikohara/shots
             archive: Shots-arm64.zip
@@ -66,6 +63,9 @@ jobs:
           - cask: yoake
             source: seijikohara/yoake
             archive: Yoake-arm64.zip
+          - cask: yorozu
+            source: seijikohara/yorozu
+            archive: Yorozu-arm64.zip
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
