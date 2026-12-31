@@ -1,6 +1,6 @@
 cask "tlack" do
-  version "0.2.0"
-  sha256 "3d44ccbb2ff26e09275511bd18329ab82aac8a426b768c4ccd3704e6834b8087"
+  version "2026.12.31-1"
+  sha256 "5b7ab1910fb61ebc92572c8605c8f41690b0f6d368da6c30c27e7416fcd128f8"
 
   url "https://github.com/seijikohara/tlack/releases/download/v#{version}/Tlack-macos-universal.dmg"
   name "Tlack"
@@ -9,6 +9,7 @@ cask "tlack" do
 
   livecheck do
     url :url
+    regex(/^v?(\d{4}(?:\.\d{2}){2}-\d+)$/i)
     strategy :github_latest
   end
 
