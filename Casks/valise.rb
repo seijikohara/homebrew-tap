@@ -1,6 +1,6 @@
 cask "valise" do
-  version "2026.12.31-1"
-  sha256 "371c1241e26cfa306d41ec0866ffb5a9d4f968b5f682aee14acdfa18189eee30"
+  version "2026.12.31-2"
+  sha256 "dfac8ab0beb0e72ed4a0603460515ac171c3a98348e76f6ab182fb4e5a831470"
 
   url "https://github.com/seijikohara/valise/releases/download/v#{version}/Valise-arm64.zip"
   name "Valise"
