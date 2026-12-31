@@ -39,6 +39,9 @@ jobs:
           - cask: narabe
             source: seijikohara/narabe
             archive: Narabe-arm64.zip
+          - cask: nenrin
+            source: seijikohara/nenrin
+            archive: Nenrin-arm64.zip
           - cask: pumice
             source: seijikohara/pumice
             archive: Pumice-arm64.zip
