@@ -15,7 +15,6 @@ The [Homebrew](https://brew.sh) tap installs the macOS apps of [seijikohara](htt
 | [Kasane](https://github.com/seijikohara/kasane) | Japanese input method | `kasane` | `kasane@nightly` | macOS 14 or later, Apple silicon |
 | [Narabe](https://github.com/seijikohara/narabe) | Display manager | `narabe` | `narabe@nightly` | macOS 14 or later, Apple silicon |
 | [Pumice](https://github.com/seijikohara/pumice) | Maintenance tool | `pumice` | `pumice@nightly` | macOS 26 or later, Apple silicon |
-| [Relata](https://github.com/seijikohara/relata) | Database client | `relata` | `relata@nightly` | macOS 14 or later, Apple silicon |
 | [Shots](https://github.com/seijikohara/shots) | Screenshot and annotation app | `shots` | `shots@nightly` | macOS 14 or later, Apple silicon |
 | [Stet](https://github.com/seijikohara/stet) | Markdown editor | `stet` | `stet@nightly` | macOS 14 or later, Apple silicon |
 | [Tlack](https://github.com/seijikohara/tlack) | Desktop client for Slack | `tlack` | `tlack@nightly` | macOS 13 or later, Apple silicon or Intel |
@@ -23,6 +22,7 @@ The [Homebrew](https://brew.sh) tap installs the macOS apps of [seijikohara](htt
 | [Vicinity](https://github.com/seijikohara/vicinity) | Network and Wi-Fi scanner | `vicinity` | `vicinity@nightly` | macOS 14 or later, Apple silicon |
 | [Wheelhouse](https://github.com/seijikohara/wheelhouse) | Kubernetes manager | `wheelhouse` | `wheelhouse@nightly` | macOS 14 or later, Apple silicon |
 | [Yoake](https://github.com/seijikohara/yoake) | Sleep control | `yoake` | `yoake@nightly` | macOS 14 or later, Apple silicon |
+| [Yorozu](https://github.com/seijikohara/yorozu) | Database client | `yorozu` | `yorozu@nightly` | macOS 14 or later, Apple silicon |
 
 Each app has two casks:
 
@@ -115,6 +115,14 @@ To add the app:
 
 5. Add a row to the [table of apps](#apps), in alphabetical order.
 6. [Check the change](#check-a-change).
+
+### Rename an app
+
+1. Rename both casks, and change their content to the new name.
+2. Add the old and the new name of each cask to [`cask_renames.json`](cask_renames.json). `brew update` then moves the installed cask to the new name.
+3. Keep the paths of the old data in `zap`, if the app reads the old data.
+4. Change the entries in `github_prerelease_allowlist.json`, `update.yml`, and the [table of apps](#apps).
+5. [Check the change](#check-a-change).
 
 ### Check a change
 

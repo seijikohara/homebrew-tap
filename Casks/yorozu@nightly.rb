@@ -1,30 +1,32 @@
-cask "relata@nightly" do
+cask "yorozu@nightly" do
   version :latest
   sha256 :no_check
 
-  url "https://github.com/seijikohara/relata/releases/download/nightly/Relata-nightly-arm64.zip"
-  name "Relata"
+  url "https://github.com/seijikohara/yorozu/releases/download/nightly/Yorozu-nightly-arm64.zip"
+  name "Yorozu"
   desc "Database client that shows each change before it runs"
-  homepage "https://github.com/seijikohara/relata"
+  homepage "https://github.com/seijikohara/yorozu"
 
-  conflicts_with cask: "relata"
+  conflicts_with cask: "yorozu"
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  app "Relata.app"
+  app "Yorozu.app"
 
-  uninstall quit: "io.github.seijikohara.relata"
+  uninstall quit: "io.github.seijikohara.yorozu"
 
   zap trash: [
     "~/Library/Application Support/Relata",
+    "~/Library/Application Support/Yorozu",
     "~/Library/Preferences/io.github.seijikohara.relata.plist",
+    "~/Library/Preferences/io.github.seijikohara.yorozu.plist",
   ]
 
   caveats <<~EOS
     Apple has not notarized #{token}, so macOS blocks the first start after
     each installation and each update. If you trust the app, approve it:
 
-      1. Open Relata. In the warning, select "Done", not "Move to Trash".
+      1. Open Yorozu. In the warning, select "Done", not "Move to Trash".
       2. Open System Settings > Privacy & Security.
       3. Under "Security", select "Open Anyway" within one hour.
 
