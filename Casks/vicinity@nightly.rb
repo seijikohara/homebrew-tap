@@ -28,7 +28,8 @@ cask "vicinity@nightly" do
       2. Open System Settings > Privacy & Security.
       3. Under "Security", select "Open Anyway" within one hour.
 
-    This build has no version number, so "brew upgrade" skips it. To update:
+    The nightly build has no version number, so "brew upgrade" skips the build.
+    To update the build, name the cask:
 
       brew upgrade --cask #{token}
   EOS
