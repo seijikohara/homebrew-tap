@@ -1,6 +1,6 @@
 cask "tlack" do
-  version "2026.12.31-2"
-  sha256 "ed810f8c9b9026189d64cb38d141fc7f30231b2d92e8743fa28f7276ed299967"
+  version "2026.12.31-3"
+  sha256 "59008cbb861c2f07f54ca0dc2e031dcffff73d90774c7237195b93b91479a90f"
 
   url "https://github.com/seijikohara/tlack/releases/download/v#{version}/Tlack-macos-universal.dmg"
   name "Tlack"
