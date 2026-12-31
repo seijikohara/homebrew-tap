@@ -1,6 +1,6 @@
 cask "wheelhouse" do
-  version "2026.12.31-1"
-  sha256 "96d9da90d3f00aa52c3cfa50a61bf3ab652719e4ca17b65cd3636d11acb648aa"
+  version "2026.12.31-2"
+  sha256 "ac50f64dd58deb8a46ca877d56cf22fd35d58a363e3c7fe30a72f1ba54549009"
 
   url "https://github.com/seijikohara/wheelhouse/releases/download/v#{version}/Wheelhouse-arm64.zip"
   name "Wheelhouse"
