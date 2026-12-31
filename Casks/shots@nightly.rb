@@ -21,19 +21,21 @@ cask "shots@nightly" do
     Apple has not notarized #{token}, so macOS blocks the first start after
     each installation and each update. If you trust the app, approve it:
 
-      1. Open Shots, and close the warning.
+      1. Open Shots. In the warning, select "Done", not "Move to Trash".
       2. Open System Settings > Privacy & Security.
       3. Under "Security", select "Open Anyway" within one hour.
 
-    Shots then explains how to allow the screen recording. After an update,
-    macOS does not apply this permission to the new build. To repair it:
+    After the first start, Shots explains how to allow the screen recording.
+    macOS does not apply the permission to the next build. To repair the
+    permission after an update:
 
       1. Open System Settings > Privacy & Security.
       2. Under "Screen & System Audio Recording", remove Shots with the "-"
          button.
       3. Open Shots, and follow the steps in its window.
 
-    This build has no version number, so "brew upgrade" skips it. To update:
+    The nightly build has no version number, so "brew upgrade" skips the build.
+    To update the build, name the cask:
 
       brew upgrade --cask #{token}
   EOS

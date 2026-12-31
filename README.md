@@ -3,8 +3,7 @@
 [![Update](https://github.com/seijikohara/homebrew-tap/actions/workflows/update.yml/badge.svg?branch=main)](https://github.com/seijikohara/homebrew-tap/actions/workflows/update.yml)
 [![License](https://img.shields.io/github/license/seijikohara/homebrew-tap)](LICENSE)
 
-This [Homebrew](https://brew.sh) tap installs the macOS apps of [seijikohara](https://github.com/seijikohara).
-Each app has two casks: one for the latest release, and one for the nightly build.
+The [Homebrew](https://brew.sh) tap installs the macOS apps of [seijikohara](https://github.com/seijikohara).
 
 [Apps](#apps) | [Install](#install-an-app) | [Update](#update-an-app) | [Remove](#remove-an-app) | [Maintain the tap](#maintain-the-tap)
 
@@ -25,10 +24,13 @@ Each app has two casks: one for the latest release, and one for the nightly buil
 | [Wheelhouse](https://github.com/seijikohara/wheelhouse) | Kubernetes manager | `wheelhouse` | `wheelhouse@nightly` | macOS 14 or later, Apple silicon |
 | [Yoake](https://github.com/seijikohara/yoake) | Sleep control | `yoake` | `yoake@nightly` | macOS 14 or later, Apple silicon |
 
-The nightly build contains the latest development changes, which are not yet in a release.
+Each app has two casks:
 
-The commands in the next sections use `eagle-eye` as an example.
-Replace it with the cask of your app.
+- **Release cask:** The latest release
+- **Nightly cask:** The latest commit of the development branch, with changes that no release contains
+
+> [!NOTE]
+> The commands in the next sections use `eagle-eye` as an example. Write the name of your cask instead.
 
 ## Install an app
 
@@ -38,77 +40,70 @@ Replace it with the cask of your app.
    brew install --cask seijikohara/tap/eagle-eye
    ```
 
-   With the full name, Homebrew [trusts](https://docs.brew.sh/Tap-Trust) only this cask and not the whole tap.
+2. Approve the app. Homebrew prints the approval steps at the end of the installation.
 
-2. Approve the app. Apple has not notarized the apps in this tap, so macOS blocks the first start.
-   Homebrew prints the approval steps at the end of the installation.
-
-To show the approval steps again, run `brew info --cask seijikohara/tap/eagle-eye`.
-
-You can install only one of the two casks of an app, because both contain the same app.
-To switch to the other cask, [remove](#remove-an-app) the installed cask first.
+- **Trust:** With the full name, Homebrew [trusts](https://docs.brew.sh/Tap-Trust) only the cask and not the whole tap.
+- **Approval:** macOS blocks the first start of an app from the tap, because Apple has not notarized the apps.
+- **Approval steps:** To show the steps again, run `brew info --cask seijikohara/tap/eagle-eye`.
+- **One cask:** You can install only one of the two casks of an app, because both casks contain the same app.
+- **Other cask:** To switch to the other cask of an app, [remove](#remove-an-app) the installed cask first.
 
 ## Update an app
 
-To update a release, run this command:
+| Build | Command |
+| --- | --- |
+| Release | `brew upgrade --cask eagle-eye` |
+| Nightly | `brew upgrade --cask eagle-eye@nightly` |
 
-```sh
-brew upgrade --cask eagle-eye
-```
-
-The release cask contains a new release within one day.
-
-To update a nightly build, name its cask:
-
-```sh
-brew upgrade --cask eagle-eye@nightly
-```
-
-A nightly cask has no version number, so `brew upgrade` without a cask name skips it.
-
-macOS can block an app again after an update.
-In that case, repeat the approval steps.
+- **Release:** The cask contains a new release within one day.
+- **Nightly build:** `brew upgrade` skips the build unless you name the cask, because the build has no version.
+- **Approval:** macOS can block an app again after an update. Repeat the approval steps.
 
 ## Remove an app
 
-To remove an app and keep its settings, run this command:
-
-```sh
-brew uninstall --cask eagle-eye
-```
-
-To remove the settings and the data of the app too, add the option `--zap`.
+| Task | Command |
+| --- | --- |
+| Remove the app and keep its settings | `brew uninstall --cask eagle-eye` |
+| Remove the app, its settings, and its data | `brew uninstall --zap --cask eagle-eye` |
 
 ## Maintain the tap
 
-This section is for maintainers of this repository.
+The section is for maintainers of the repository.
+The [document standard](docs/document-standard.md) applies to the documents of the tap and of all apps.
 
 ### Update the release casks
 
-The workflow [`update.yml`](.github/workflows/update.yml) runs once a day.
-For each app, it verifies the origin of the latest release, and writes the version and the checksum into the release cask.
-The nightly casks always download the current build, so they need no update.
+The workflow [`update.yml`](.github/workflows/update.yml) runs once a day, and performs the steps for each app:
 
-To update the release casks immediately after a release, run this command:
-
-```sh
-gh workflow run update.yml --repo seijikohara/homebrew-tap
+```mermaid
+flowchart LR
+    read[Read the latest release] --> known{Does the cask<br>contain the version?}
+    known -- Yes --> done[End]
+    known -- No --> download[Download the archive]
+    download --> verify[Verify the origin]
+    verify --> write[Write the version<br>and the checksum]
+    write --> push[Push to main]
 ```
 
-GitHub disables the schedule after 60 days without activity in this repository.
-To enable it again, run this command:
+| Situation | Command |
+| --- | --- |
+| You want to update the casks immediately after a release. | `gh workflow run update.yml --repo seijikohara/homebrew-tap` |
+| GitHub disabled the schedule after 60 days without activity in the repository. | `gh workflow enable update.yml --repo seijikohara/homebrew-tap` |
 
-```sh
-gh workflow enable update.yml --repo seijikohara/homebrew-tap
-```
+The nightly casks need no update, because each installation downloads the current build.
 
 ### Add an app
 
-The workflow needs a GitHub release with a fixed archive name and an [artifact attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations).
-Without the attestation, the workflow cannot verify the origin of the archive, and the update fails.
+The workflow has three conditions for the releases of an app:
+
+- **Archive:** The archive has the same file name in each release.
+- **Attestation:** The release has an [artifact attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations). Without the attestation, the workflow cannot verify the origin of the archive, and the update fails.
+- **Tag:** The tag has the format `vYYYY.MM.DD-N`, such as `v2026.12.31-1`.
+
+To add the app:
 
 1. Add the casks `Casks/<app>.rb` and `Casks/<app>@nightly.rb`. Use the casks of an existing app as a template.
-2. Write the approval steps of the app in the `caveats` of both casks, because this README refers to them.
+2. Write the approval steps of the app in the `caveats` of both casks, because the README refers to the steps.
 3. Add `<app>@nightly` to [`github_prerelease_allowlist.json`](audit_exceptions/github_prerelease_allowlist.json). Otherwise, `brew audit` rejects the cask, because the nightly build is a prerelease on GitHub.
 4. Add an entry to the matrix in [`update.yml`](.github/workflows/update.yml):
 
@@ -117,15 +112,14 @@ Without the attestation, the workflow cannot verify the origin of the archive, a
    | `cask` | The name of the release cask |
    | `source` | The repository of the app, as `<owner>/<repository>` |
    | `archive` | The file name of the archive in each release |
-   | `tag` | A regular expression that matches the release tags |
 
 5. Add a row to the [table of apps](#apps), in alphabetical order.
 6. [Check the change](#check-a-change).
 
 ### Check a change
 
-`brew style` and `brew audit` read the clone that Homebrew manages, and not other clones of this repository.
-Make the change in that clone, or check out your branch there.
+`brew style` and `brew audit` read the clone that Homebrew manages, and no other clone of the repository.
+Make the change in the clone of Homebrew, or check out your branch in the clone.
 
 1. Open the clone:
 
@@ -147,4 +141,8 @@ Make the change in that clone, or check out your branch there.
    brew audit --cask --strict --online --tap seijikohara/tap
    ```
 
-To revoke the trust after the check, run `brew untrust seijikohara/tap`.
+4. Revoke the trust after the check:
+
+   ```sh
+   brew untrust seijikohara/tap
+   ```
