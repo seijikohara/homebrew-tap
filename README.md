@@ -60,6 +60,23 @@ Each app has two casks:
 - **Nightly build:** `brew upgrade` skips the build unless you name the cask, because the build has no version.
 - **Approval:** macOS can block an app again after an update. Repeat the approval steps.
 
+### Move to a new name
+
+| Old cask | New cask |
+| --- | --- |
+| `relata` | `yorozu` |
+| `relata@nightly` | `yorozu@nightly` |
+
+An upgrade replaces the old app with the new app, after you trust the new cask:
+
+```sh
+brew trust --cask seijikohara/tap/yorozu
+brew upgrade --cask yorozu
+```
+
+- **Trust:** Homebrew refuses to load the new cask without the trust, because you trusted only the old name.
+- **Data:** The new app takes over the settings and the data of the old app.
+
 ## Remove an app
 
 | Task | Command |
@@ -120,7 +137,7 @@ To add the app:
 ### Rename an app
 
 1. Rename both casks, and change their content to the new name.
-2. Add the old and the new name of each cask to [`cask_renames.json`](cask_renames.json). `brew update` then moves the installed cask to the new name.
+2. Add the old and the new name of each cask to [`cask_renames.json`](cask_renames.json), and to the table in [Move to a new name](#move-to-a-new-name).
 3. Keep the paths of the old data in `zap`, if the app reads the old data.
 4. Change the entries in `github_prerelease_allowlist.json`, `update.yml`, and the [table of apps](#apps).
 5. [Check the change](#check-a-change).
