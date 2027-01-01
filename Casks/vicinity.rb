@@ -1,6 +1,6 @@
 cask "vicinity" do
-  version "2027.01.01-1"
-  sha256 "c04c95e9b00b545bd8aca616de7cfce5075bcdf8ccad902312f71ea6201ff953"
+  version "2027.01.01-2"
+  sha256 "6641a56cb62d0dda6bdaf6b7254d3141161d7feb1ac936eba464f6a96b70e8a3"
 
   url "https://github.com/seijikohara/vicinity/releases/download/v#{version}/Vicinity-arm64.zip"
   name "Vicinity"
