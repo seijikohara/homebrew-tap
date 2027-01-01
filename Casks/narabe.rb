@@ -1,6 +1,6 @@
 cask "narabe" do
-  version "2026.12.31-3"
-  sha256 "a3d0e5987ef7a603fb110344c17ca07a4ec997706388de96e9cd061a0277862f"
+  version "2027.01.01-1"
+  sha256 "bc828a70a037b6b93f2f04819ce688de7d347c4a77dab9a99dec74b1e74a00af"
 
   url "https://github.com/seijikohara/narabe/releases/download/v#{version}/Narabe-arm64.zip"
   name "Narabe"
