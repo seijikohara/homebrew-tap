@@ -1,6 +1,6 @@
 cask "yoake" do
-  version "2027.01.01-1"
-  sha256 "3c75838d669791f5c31c3d69adfb2932a8d8af4db2f5a9d0b453c371a0f85d40"
+  version "2027.01.01-2"
+  sha256 "5f738fe9d8d3faa2aaa469a9d29017d671c3d72f952db8132c473a934ac9eb3e"
 
   url "https://github.com/seijikohara/yoake/releases/download/v#{version}/Yoake-arm64.zip"
   name "Yoake"
