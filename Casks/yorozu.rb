@@ -1,6 +1,6 @@
 cask "yorozu" do
-  version "2027.01.01-4"
-  sha256 "01f506cfd88dcb0786f66023e39fbf782219870fc29087e03e8291bddb1946fb"
+  version "2027.01.01-5"
+  sha256 "43895c1c3772c5a6b8d727699230d8fa3b76c7d5a0b7ea72e6ed767accef661a"
 
   url "https://github.com/seijikohara/yorozu/releases/download/v#{version}/Yorozu-arm64.zip"
   name "Yorozu"
