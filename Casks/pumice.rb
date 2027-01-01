@@ -1,6 +1,6 @@
 cask "pumice" do
-  version "2026.12.31-3"
-  sha256 "0b059eb0b7f6975d955d5ad265eb8058002cfec0936d584053cf94cf2757e19a"
+  version "2027.01.01-1"
+  sha256 "4cdc1764500ba895fc44b6b0616a023650636d36e0a77c8b185b7f3a860cc4b5"
 
   url "https://github.com/seijikohara/pumice/releases/download/v#{version}/Pumice-arm64.zip"
   name "Pumice"
