@@ -1,6 +1,6 @@
 cask "shots" do
-  version "2027.01.01-1"
-  sha256 "f0e2edfb9526e79af51b41fbd84b1e8d5535d7d2eb9d229769a697bbaace4d1b"
+  version "2027.01.01-2"
+  sha256 "4fa5bbefb0b8d3a9ef6148429f3412a9124340172e26e918611d3e8712038634"
 
   url "https://github.com/seijikohara/shots/releases/download/v#{version}/Shots-arm64.zip"
   name "Shots"
