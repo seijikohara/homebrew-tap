@@ -1,6 +1,6 @@
 cask "stet" do
-  version "2026.12.31-3"
-  sha256 "54110c1efbc908e811e6e44ef8ea1a51fd5a4a9b22447b3d53befb832e74a801"
+  version "2027.01.01-1"
+  sha256 "b8cee665aa29f02de6ccb8b61ca3f5e42b75ba735164f9d775e768707c59067d"
 
   url "https://github.com/seijikohara/stet/releases/download/v#{version}/Stet-arm64.zip"
   name "Stet"
