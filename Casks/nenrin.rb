@@ -1,6 +1,6 @@
 cask "nenrin" do
-  version "2027.01.01-3"
-  sha256 "a478a7221ea9486aae844805d69035b0d9e539e1df59e9a5c379cab14ab16660"
+  version "2027.01.01-4"
+  sha256 "59178b0c86fbb579254c795464efece887892a9db782e22efd41cdcf3b526d37"
 
   url "https://github.com/seijikohara/nenrin/releases/download/v#{version}/Nenrin-arm64.zip"
   name "Nenrin"
