@@ -1,6 +1,6 @@
 cask "kogu" do
-  version "2027.01.01-3"
-  sha256 "16cde164cb672a5771bc73214c67dd092a431be527ac1bb81cbc7ab40f9bf8ef"
+  version "2027.01.01-4"
+  sha256 "949544ea5a773a818f274ffb3bcb567115505cc50cfb6f4220145cc02d9aa177"
 
   url "https://github.com/seijikohara/kogu/releases/download/v#{version}/Kogu-arm64.zip"
   name "Kogu"
