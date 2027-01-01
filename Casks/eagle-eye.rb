@@ -1,6 +1,6 @@
 cask "eagle-eye" do
-  version "2027.01.01-2"
-  sha256 "5e13b724989dcf9709e40e48d6d937f786e12f130493e98fbb1aa67ad4f6af4e"
+  version "2027.01.01-3"
+  sha256 "429c5d63732b2a518ff9d72ad8b4a4fc3c28ff13af4a45e4f979bb10688183ac"
 
   url "https://github.com/seijikohara/eagle-eye/releases/download/v#{version}/EagleEye-arm64.zip"
   name "Eagle Eye"
