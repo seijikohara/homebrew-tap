@@ -22,9 +22,7 @@ cask "yorozu" do
   uninstall quit: "io.github.seijikohara.yorozu"
 
   zap trash: [
-    "~/Library/Application Support/Relata",
     "~/Library/Application Support/Yorozu",
-    "~/Library/Preferences/io.github.seijikohara.relata.plist",
     "~/Library/Preferences/io.github.seijikohara.yorozu.plist",
   ]
 
