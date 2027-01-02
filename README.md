@@ -137,6 +137,9 @@ To add the app:
 
 ### Check a change
 
+The workflow [`check.yml`](.github/workflows/check.yml) checks all casks in each pull request.
+To check a change before you open a pull request, run the same commands on your Mac.
+
 `brew style` and `brew audit` read the clone that Homebrew manages, and no other clone of the repository.
 Make the change in the clone of Homebrew, or check out your branch in the clone.
 
