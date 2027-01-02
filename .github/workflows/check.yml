@@ -1,0 +1,34 @@
+name: Check
+
+# Runs the checks of the section "Check a change" in the README on all casks.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  # Only the result of the latest commit counts.
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: Check all casks
+    # The audit reads the apps with tools that only macOS contains.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      TAP: seijikohara/tap
+    steps:
+      # Checks out the change as the clone of Homebrew, and trusts the tap.
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
+      - name: Check the style
+        run: brew style "$TAP"
+      - name: Audit the casks
+        run: brew audit --cask --strict --online --tap "$TAP"
